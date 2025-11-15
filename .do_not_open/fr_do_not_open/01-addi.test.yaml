@@ -1,0 +1,21 @@
+# Test configuration for module-00/01-addi
+# Student must compute x5 = 7 + 13 = 20
+
+checks:
+  - type: exit_code
+    value: 0
+    description: "Spike should exit cleanly"
+  
+  - type: register
+    register: x5
+    value: 20
+    description: "x5 must contain 20 (7 + 13)"
+    nudge: "x5 doesn't equal 20 — did you add 7 and 13 correctly?"
+  
+  - type: register
+    register: a0
+    value: 20
+    description: "a0 must contain 20 (return value)"
+    nudge: "a0 should contain the result from x5 — did you move it?"
+
+success_message: "✓ Perfect! You've mastered the addi instruction."

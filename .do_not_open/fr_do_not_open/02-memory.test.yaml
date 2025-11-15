@@ -1,0 +1,22 @@
+# Test configuration for module-00/02-memory
+# Student must store 42 to memory and load it back
+
+checks:
+  - type: exit_code
+    value: 0
+    description: "Spike should exit cleanly"
+  
+  - type: memory
+    address: "my_data"
+    value: 42
+    size: byte
+    description: "Memory at 'my_data' should contain 42"
+    nudge: "my_data doesn't contain 42 — did you store the byte correctly?"
+  
+  - type: register
+    register: a0
+    value: 42
+    description: "a0 must contain 42 (loaded from memory)"
+    nudge: "a0 should be 42 — did you load from memory correctly?"
+
+success_message: "✓ Great! You understand memory store and load operations."

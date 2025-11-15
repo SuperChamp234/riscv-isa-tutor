@@ -1,0 +1,29 @@
+# Hint configuration for module-00/00-tutorial
+
+hints:
+  - level: 1
+    text: |
+      Read through the assembly code carefully. Notice:
+      1. The 'la' (load address) pseudo-instruction loads the address of 'tohost'
+      2. The 'li' (load immediate) instruction loads the value 1
+      3. The 'sw' (store word) writes that value to the tohost address
+      4. When tohost is written, Spike terminates the simulation
+  
+  - level: 2
+    text: |
+      The tohost mechanism is how bare-metal programs signal completion to Spike:
+      - Writing any non-zero value to tohost causes Spike to exit
+      - By convention, 1 means success
+      - The infinite jump at the end (j 1b) never executes
+      
+      You don't need to modify this exercise - just understand it!
+
+solution: |
+  This exercise is already complete. The code demonstrates the basic pattern
+  you'll use to exit programs in this tutorial:
+  
+  1. Load the address of tohost into a register
+  2. Store a value (usually in a0) to that address
+  3. Spike will terminate
+  
+  Remove the "# I AM NOT DONE" comment to proceed to the next exercise.

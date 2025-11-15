@@ -1,0 +1,37 @@
+# Hint configuration for module-00/02-memory
+
+hints:
+  - level: 1
+    text: |
+      You need to work with memory using load and store instructions:
+      
+      1. First, load the value 42 into a temporary register:
+         li t0, 42
+      
+      2. Load the address of my_data:
+         la t1, my_data
+      
+      3. Store the byte to memory:
+         sb t0, 0(t1)    # mem[t1 + 0] = t0[7:0]
+  
+  - level: 2
+    text: |
+      After storing to memory, load it back:
+      
+      4. Load the byte from memory into a0:
+         lb a0, 0(t1)    # a0 = sign_extend(mem[t1 + 0])
+      
+      Notes:
+      - sb stores only the lowest 8 bits (a byte)
+      - lb loads a byte and sign-extends it to 64 bits
+      - The offset (0) can be any immediate value
+
+solution: |
+  Complete solution:
+  
+  _start:
+      li t0, 42          # t0 = 42
+      la t1, my_data     # t1 = address of my_data
+      sb t0, 0(t1)       # Store byte to memory
+      lb a0, 0(t1)       # Load byte from memory to a0
+      j exit_tohost

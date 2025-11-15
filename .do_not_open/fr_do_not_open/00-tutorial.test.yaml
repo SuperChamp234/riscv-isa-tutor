@@ -1,0 +1,16 @@
+# Test configuration for module-00/00-tutorial
+# This exercise just verifies the toolchain works
+
+# Expected behavior: Program sets a0 to 1 and exits
+checks:
+  - type: exit_code
+    value: 0
+    description: "Spike should exit cleanly"
+  
+  - type: register
+    register: a0
+    value: 1
+    description: "a0 should contain 1"
+    nudge: "Did you set a0 to 1 before exiting?"
+
+success_message: "✓ Toolchain is working! You understand how the exit mechanism works."

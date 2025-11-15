@@ -1,0 +1,34 @@
+# Hint configuration for module-00/01-addi
+
+hints:
+  - level: 1
+    text: |
+      The addi instruction has this format:
+        addi rd, rs1, imm
+      
+      This means: rd = rs1 + imm
+      
+      Start by loading 7 into x5. Since x0 (zero register) always contains 0:
+        addi x5, x0, 7    # x5 = 0 + 7 = 7
+      
+      Then add 13 to x5:
+        addi x5, x5, 13   # x5 = 7 + 13 = 20
+  
+  - level: 2
+    text: |
+      After computing the result in x5, you need to copy it to a0:
+        mv a0, x5
+      
+      The 'mv' pseudo-instruction is actually:
+        addi a0, x5, 0    # a0 = x5 + 0
+      
+      Finally, jump to exit_tohost to finish the program.
+
+solution: |
+  Complete solution:
+  
+  _start:
+      addi x5, x0, 7     # x5 = 0 + 7 = 7
+      addi x5, x5, 13    # x5 = 7 + 13 = 20
+      mv a0, x5          # a0 = x5 (return value)
+      j exit_tohost
